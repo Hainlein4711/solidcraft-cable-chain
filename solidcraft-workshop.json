@@ -6,7 +6,7 @@
   "version": "0.1.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Printable drag chains and cable routing for 3D printers & CNC: articulated chain links, 2020/4040 end mounts, snap-in crossbars, cable combs, and strain reliefs.",
+  "summary": "Printable drag chains and cable routing for 3D printers and CNC: chain links, 2020/4040 end mounts, snap-in crossbars, cable combs, strain reliefs.",
   "description": "README.md",
   "category": "mechanical",
   "tags": [
