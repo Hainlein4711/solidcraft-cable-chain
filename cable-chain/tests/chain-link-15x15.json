@@ -1,0 +1,5 @@
+{
+  "entry": "chain-link",
+  "params": { "inner_width": 15.0, "inner_height": 15.0, "style": "open-top" },
+  "expect": { "model": { "body_count": 1 }, "reply": { "result": { "style": "open-top" } } }
+}

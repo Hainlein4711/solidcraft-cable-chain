@@ -1,0 +1,5 @@
+{
+  "entry": "gantry-strain-relief",
+  "params": { "profile": "2020", "bundle_diameter": 14.0 },
+  "expect": { "model": { "body_count": 1 }, "reply": { "result": { "profile": "2020" } } }
+}

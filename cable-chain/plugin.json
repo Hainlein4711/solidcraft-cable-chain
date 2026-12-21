@@ -1,0 +1,306 @@
+{
+  "id": "cable-chain",
+  "name": "Cable Chain",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Printable drag chains and cable routing for 3D printers, CNC routers and laser cutters: articulated chain links, 2020/4040 end mounts, snap-in crossbars, cable combs, and gantry strain reliefs.",
+  "capabilities": [
+    "commands@0.2"
+  ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-cable-chain"
+  },
+  "runtime": {
+    "module": "cable-chain.wasm",
+    "commands": [
+      "inspect.measure",
+      "solid.box",
+      "solid.cylinder",
+      "solid.extrude",
+      "sketch.create",
+      "sketch.line",
+      "sketch.rectangle.rounded",
+      "sketch.rectangle.two_point",
+      "sketch.finish",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Cable Chain",
+        "entries": [
+          "chain-link",
+          "chain-end-mount",
+          "chain-snap-bar",
+          "cable-comb",
+          "gantry-strain-relief"
+        ],
+        "icon": "icons/cable-chain.svg"
+      }
+    ],
+    "entries": [
+      {
+        "name": "chain-link",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Articulated Drag-Chain Link",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Chain Link",
+          "x-solidcraft-icon": "icons/chain-link.svg",
+          "properties": {
+            "inner_width": {
+              "type": "number",
+              "title": "Inner channel width",
+              "unit": "mm",
+              "default": 15.0,
+              "minimum": 8.0,
+              "maximum": 40.0,
+              "x-solidcraft-section": "Channel & pitch"
+            },
+            "inner_height": {
+              "type": "number",
+              "title": "Inner channel height",
+              "unit": "mm",
+              "default": 15.0,
+              "minimum": 8.0,
+              "maximum": 30.0
+            },
+            "pitch": {
+              "type": "number",
+              "title": "Link pitch (pivot to pivot)",
+              "unit": "mm",
+              "default": 20.0,
+              "minimum": 14.0,
+              "maximum": 28.0
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "unit": "mm",
+              "default": 2.0,
+              "minimum": 1.6,
+              "maximum": 3.0,
+              "x-solidcraft-section": "Joints & style"
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Pivot clearance",
+              "unit": "mm",
+              "default": 0.25,
+              "minimum": 0.15,
+              "maximum": 0.4
+            },
+            "style": {
+              "type": "string",
+              "title": "Link style",
+              "default": "open-top",
+              "oneOf": [
+                { "const": "open-top", "title": "Open-top (for snap crossbars)" },
+                { "const": "closed", "title": "Closed bridge" }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "chain-end-mount",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Drag-Chain End Mount",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create End Mount",
+          "x-solidcraft-icon": "icons/chain-end.svg",
+          "properties": {
+            "inner_width": {
+              "type": "number",
+              "title": "Inner channel width",
+              "unit": "mm",
+              "default": 15.0,
+              "minimum": 8.0,
+              "maximum": 40.0,
+              "x-solidcraft-section": "Channel & flange"
+            },
+            "inner_height": {
+              "type": "number",
+              "title": "Inner channel height",
+              "unit": "mm",
+              "default": 15.0,
+              "minimum": 8.0,
+              "maximum": 30.0
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Wall thickness",
+              "unit": "mm",
+              "default": 2.0,
+              "minimum": 1.6,
+              "maximum": 3.0
+            },
+            "mount_type": {
+              "type": "string",
+              "title": "Mounting flange",
+              "default": "2020-flange",
+              "oneOf": [
+                { "const": "2020-flange", "title": "2020 extrusion flange (M5)" },
+                { "const": "4040-flange", "title": "4040 extrusion flange (M8)" },
+                { "const": "flat-m4", "title": "Flat surface flange (2x M4)" }
+              ]
+            },
+            "zip_tie_slots": {
+              "type": "boolean",
+              "title": "Add zip-tie strain-relief slots",
+              "default": true
+            }
+          }
+        }
+      },
+      {
+        "name": "chain-snap-bar",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Snap-In Chain Crossbar Set",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Crossbars",
+          "x-solidcraft-icon": "icons/snap-bar.svg",
+          "properties": {
+            "inner_width": {
+              "type": "number",
+              "title": "Inner channel width",
+              "unit": "mm",
+              "default": 15.0,
+              "minimum": 8.0,
+              "maximum": 40.0,
+              "x-solidcraft-section": "Bar dimensions"
+            },
+            "wall_thickness": {
+              "type": "number",
+              "title": "Link wall thickness",
+              "unit": "mm",
+              "default": 2.0,
+              "minimum": 1.6,
+              "maximum": 3.0
+            },
+            "clearance": {
+              "type": "number",
+              "title": "Snap fit clearance",
+              "unit": "mm",
+              "default": 0.2,
+              "minimum": 0.1,
+              "maximum": 0.4
+            },
+            "bar_width": {
+              "type": "number",
+              "title": "Crossbar width",
+              "unit": "mm",
+              "default": 8.0,
+              "minimum": 5.0,
+              "maximum": 12.0
+            },
+            "count": {
+              "type": "integer",
+              "title": "Number of bars",
+              "default": 4,
+              "minimum": 1,
+              "maximum": 6
+            }
+          }
+        }
+      },
+      {
+        "name": "cable-comb",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Parametric Cable Comb",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Cable Comb",
+          "x-solidcraft-icon": "icons/cable-comb.svg",
+          "properties": {
+            "cable_count": {
+              "type": "integer",
+              "title": "Number of cable slots",
+              "default": 6,
+              "minimum": 2,
+              "maximum": 10,
+              "x-solidcraft-section": "Slots & mounting"
+            },
+            "cable_diameter": {
+              "type": "number",
+              "title": "Cable diameter",
+              "unit": "mm",
+              "default": 4.5,
+              "minimum": 2.5,
+              "maximum": 10.0
+            },
+            "mount_type": {
+              "type": "string",
+              "title": "Mounting base",
+              "default": "screw-flange",
+              "oneOf": [
+                { "const": "screw-flange", "title": "2x M4 screw ears" },
+                { "const": "2020-slot", "title": "2020 extrusion tab (M5)" },
+                { "const": "adhesive", "title": "Flat adhesive base" }
+              ]
+            },
+            "thickness": {
+              "type": "number",
+              "title": "Comb depth",
+              "unit": "mm",
+              "default": 10.0,
+              "minimum": 6.0,
+              "maximum": 16.0
+            }
+          }
+        }
+      },
+      {
+        "name": "gantry-strain-relief",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Gantry / Extruder Strain Relief",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-submit-label": "Create Strain Relief",
+          "x-solidcraft-icon": "icons/strain-relief.svg",
+          "properties": {
+            "profile": {
+              "type": "string",
+              "title": "Mounting base",
+              "default": "2020",
+              "x-solidcraft-section": "Base & bundle",
+              "oneOf": [
+                { "const": "2020", "title": "2020 extrusion (M5)" },
+                { "const": "4040", "title": "4040 extrusion (M8)" },
+                { "const": "flat-m4", "title": "Flat plate (2x M4)" }
+              ]
+            },
+            "bundle_diameter": {
+              "type": "number",
+              "title": "Cable bundle diameter",
+              "unit": "mm",
+              "default": 14.0,
+              "minimum": 6.0,
+              "maximum": 25.0
+            },
+            "arm_length": {
+              "type": "number",
+              "title": "Relief arm length",
+              "unit": "mm",
+              "default": 35.0,
+              "minimum": 20.0,
+              "maximum": 60.0
+            }
+          }
+        }
+      }
+    ]
+  }
+}

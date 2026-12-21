@@ -1,0 +1,5 @@
+{
+  "entry": "chain-end-mount",
+  "params": { "mount_type": "2020-flange", "zip_tie_slots": true },
+  "expect": { "model": { "body_count": 1 }, "reply": { "result": { "mount_type": "2020-flange" } } }
+}

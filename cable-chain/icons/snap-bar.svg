@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Snap Crossbar</title>
+  <path d="M12 24 L52 24 L52 40 L12 40 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round"/>
+  <path d="M18 20 L18 44 M46 20 L46 44" stroke="#34465b" stroke-width="3" stroke-linecap="round"/>
+</svg>

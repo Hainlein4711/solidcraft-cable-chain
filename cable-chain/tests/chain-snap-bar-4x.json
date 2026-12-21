@@ -1,0 +1,5 @@
+{
+  "entry": "chain-snap-bar",
+  "params": { "inner_width": 15.0, "count": 4 },
+  "expect": { "model": { "body_count": 4 }, "reply": { "result": { "count": 4 } } }
+}
