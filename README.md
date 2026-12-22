@@ -28,6 +28,10 @@ All five tools are in the **Cable Chain** drop-down.
 | `cable-comb` | **Parametric Cable Comb** | 2–10 slot cable organizer comb with M4 screw ears, 2020 extrusion tab, or flat adhesive base. |
 | `gantry-strain-relief` | **Gantry / Extruder Strain Relief** | Cantilever saddle arm with zip-tie channels for 2020, 4040, or flat M4 mounting. |
 
+## In SolidCraft
+
+![Cable Chain in SolidCraft](images/in-app.png)
+
 ## Previews
 
 | Open-Top Chain Link (15x15) | Closed Chain Link (10x15) | 2020 End Mount |
