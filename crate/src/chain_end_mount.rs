@@ -41,58 +41,43 @@ pub fn steps(r: &ChainEndRequest, origin_x: f64) -> Vec<Step> {
     let flange_t = 4.5;
     let cx = origin_x + flange_w / 2.0;
 
+    // The tongue is the inner end of a link: the outer walls of the first link straddle it, so the
+    // flange must not stand out beside it.
+    let reach = 5.0;
+    let (x0, x1) = (cx - outer_w / 2.0, cx + outer_w / 2.0);
+    let total_l = flange_l + link_l;
+    let (pivot_y, pivot_z) = (total_l - reach, flange_t + outer_h / 2.0);
+    let top = flange_t + outer_h;
+    let x_axis = Some([1.0, 0.0, 0.0]);
+
     let mut out = vec![
         // Base flange on Z = 0..flange_t
         block_step(
             0,
             true,
             "Drag Chain End Mount",
-            &Block::new(
-                [origin_x, 0.0, 0.0],
-                [origin_x + flange_w, flange_l + link_l, flange_t],
-            ),
+            &Block::new([origin_x, 0.0, 0.0], [origin_x + flange_w, flange_l, flange_t]),
             "new",
         ),
-        // Chain receiver walls at +Y
+        // Tongue at +Y with a rounded upper corner to let the link turn
+        block_step(0, false, "", &Block::new([x0, flange_l - OVERRUN, 0.0], [x1, total_l, top]), "join"),
         block_step(
             0,
             false,
             "",
-            &Block::centred(
-                cx,
-                flange_l + link_l / 2.0,
-                outer_w,
-                link_l,
-                flange_t - 0.5,
-                flange_t + outer_h,
-            ),
-            "join",
+            &Block::new([x0 - OVERRUN, pivot_y, pivot_z], [x1 + OVERRUN, total_l + OVERRUN, top + OVERRUN]),
+            "cut",
         ),
+        cylinder_step(0, false, "", [x0, pivot_y, pivot_z], 2.0 * reach, outer_w, x_axis, "join"),
+        // Cable channel and pivot hole
         block_step(
             0,
             false,
             "",
-            &Block::centred(
-                cx,
-                flange_l + link_l / 2.0,
-                r.inner_width,
-                link_l + OVERRUN,
-                flange_t + w,
-                flange_t + outer_h + OVERRUN,
-            ),
+            &Block::new([x0 + w, flange_l - 2.0 * OVERRUN, flange_t + w], [x1 - w, total_l + OVERRUN, top + OVERRUN]),
             "cut",
         ),
-        // Pivot bore
-        cylinder_step(
-            0,
-            false,
-            "",
-            [cx - outer_w / 2.0 - OVERRUN, flange_l + link_l - 6.0, flange_t + outer_h / 2.0],
-            3.4,
-            outer_w + 2.0 * OVERRUN,
-            Some([1.0, 0.0, 0.0]),
-            "cut",
-        ),
+        cylinder_step(0, false, "", [x0 - OVERRUN, pivot_y, pivot_z], 3.4, outer_w + 2.0 * OVERRUN, x_axis, "cut"),
     ];
 
     // Flange mounting holes
@@ -135,4 +120,55 @@ pub fn reply(r: &ChainEndRequest, body: &str) -> Value {
         "mount_type": r.mount_type,
         "channel_mm": [round(r.inner_width), round(r.inner_height)]
     })
+}
+
+#[cfg(test)]
+mod function_tests {
+    use super::*;
+    use crate::chain_link;
+    use crate::probe::Model;
+
+    /// The first link of the chain hangs on the mount and turns up freely.
+    #[test]
+    fn a_link_fits_the_mount() {
+        for size in [json!({}), json!({"inner_width": 8.0, "inner_height": 8.0, "wall_thickness": 1.6}), json!({"inner_width": 30.0, "inner_height": 23.0, "wall_thickness": 3.0})] {
+            for mount in ["2020-flange", "4040-flange", "flat-m4"] {
+                for pitch in [14.0, 20.0, 28.0] {
+                    let mut p = size.clone();
+                    p["pitch"] = json!(pitch);
+                    p["mount_type"] = json!(mount);
+                    let link = chain_link::request(&p).unwrap();
+                    let g = chain_link::geometry(&link);
+                    let l = Model::new(&chain_link::steps(&link, 0.0), 0);
+                    let r = request(&p).unwrap();
+                    let m = Model::new(&steps(&r, 0.0), 0);
+                    let outer_w = r.inner_width + 2.0 * r.wall_thickness;
+                    let cx = match mount { "4040-flange" => outer_w.max(40.0), _ => outer_w.max(28.0) } / 2.0;
+                    let pivot = [39.0, 4.5 + g.pivot_z];
+                    assert!(!m.solid([cx - outer_w / 2.0 + 0.6, pivot[0], pivot[1]]), "{p}: no pivot hole");
+                    // The pin end of the link points to the mount: turned half round about Z.
+                    let bend = chain_link::max_bend_deg(&link).min(45.0);
+                    for angle in [0.0, bend / 2.0, bend] {
+                        let (s, c) = f64::to_radians(angle).sin_cos();
+                        for i in 0..50 {
+                            for j in 0..80 {
+                                for k in 0..40 {
+                                    let q = [
+                                        g.total_width * (f64::from(i) + 0.5) / 50.0,
+                                        g.total_length * (f64::from(j) + 0.5) / 80.0,
+                                        2.0 * g.pivot_z * (f64::from(k) + 0.5) / 40.0,
+                                    ];
+                                    if l.solid(q) {
+                                        let (y, z) = (g.pin_y - q[1], q[2] - g.pivot_z);
+                                        let w = [cx + g.total_width / 2.0 - q[0], pivot[0] + y * c - z * s, pivot[1] + y * s + z * c];
+                                        assert!(!m.solid(w), "{p}: link meets the mount at {w:?}, bent {angle}");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

@@ -6,6 +6,8 @@ mod chain_link;
 mod chain_snap_bar;
 #[allow(dead_code)]
 mod common;
+#[cfg(test)]
+mod probe;
 mod gantry_strain_relief;
 
 #[cfg(target_arch = "wasm32")]
@@ -160,10 +162,10 @@ mod tests {
     #[test]
     fn all_cable_chain_entries_plan_valid_steps() {
         let l = chain_link::request(&json!({})).unwrap();
-        assert_eq!(chain_link::steps(&l, 0.0).len(), 6);
+        assert_eq!(chain_link::steps(&l, 0.0).len(), 17);
 
         let e = chain_end_mount::request(&json!({})).unwrap();
-        assert_eq!(chain_end_mount::steps(&e, 0.0).len(), 8);
+        assert_eq!(chain_end_mount::steps(&e, 0.0).len(), 10);
 
         let b = chain_snap_bar::request(&json!({})).unwrap();
         assert_eq!(chain_snap_bar::steps(&b, 0.0).len(), 8);

@@ -1,0 +1,14 @@
+{
+  "entry": "chain-link",
+  "params": {
+    "style": "closed"
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 3687.932
+      }
+    }
+  }
+}
