@@ -28,6 +28,10 @@ All five tools are in the **Cable Chain** drop-down.
 | `cable-comb` | **Parametric Cable Comb** | 2–10 slot cable organizer comb with M4 screw ears, 2020 extrusion tab, or flat adhesive base. |
 | `gantry-strain-relief` | **Gantry / Extruder Strain Relief** | Cantilever saddle arm with zip-tie channels for 2020, 4040, or flat M4 mounting. |
 
+### How the links join
+
+Every link has two inner walls with a hole at one end and two outer walls with a pin at the other. Spread the outer walls slightly and push the pins into the holes of the next link. The pins end inside the walls, so nothing crosses the cables. The chain bends towards the open side and stays straight the other way; the reply gives the largest angle per joint as `max_bend_deg`. An end mount has the same holes as a link and takes the pin end of the first one.
+
 ## In SolidCraft
 
 ![Cable Chain in SolidCraft](images/in-app.png)

@@ -1,0 +1,16 @@
+{
+  "entry": "chain-end-mount",
+  "params": {
+    "mount_type": "4040-flange",
+    "inner_width": 40,
+    "inner_height": 30
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 12696.264
+      }
+    }
+  }
+}

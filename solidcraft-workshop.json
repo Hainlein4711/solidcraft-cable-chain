@@ -3,7 +3,7 @@
   "id": "cable-chain",
   "name": "Cable Chain",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Printable drag chains and cable routing for 3D printers and CNC: chain links, 2020/4040 end mounts, snap-in crossbars, cable combs, strain reliefs.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "cable-chain-0.1.0.zip", "role": "package" },
+    { "asset": "cable-chain-0.1.1.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/chain-link-open.png", "role": "image" },
     { "path": "images/chain-link-closed.png", "role": "image" },
