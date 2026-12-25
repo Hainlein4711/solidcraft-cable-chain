@@ -1,7 +1,7 @@
 {
   "id": "cable-chain",
   "name": "Cable Chain",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "min_host_version": "0.68.0",
   "description": "Printable drag chains and cable routing for 3D printers, CNC routers and laser cutters: articulated chain links, 2020/4040 end mounts, snap-in crossbars, cable combs, and gantry strain reliefs.",
   "capabilities": [
