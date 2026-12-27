@@ -6,6 +6,7 @@ mod chain_link;
 mod chain_snap_bar;
 #[allow(dead_code)]
 mod common;
+mod host;
 #[cfg(test)]
 mod probe;
 mod gantry_strain_relief;
@@ -14,12 +15,12 @@ mod gantry_strain_relief;
 mod component {
     wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
 
-    use craft::plugin::commands;
     use craft::plugin::types::{FieldFailure, PluginError};
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
     use crate::common::{self, PlanError, Step};
+    use crate::host::commands;
     use crate::{
         cable_comb, chain_end_mount, chain_link, chain_snap_bar, gantry_strain_relief,
     };
@@ -28,22 +29,27 @@ mod component {
 
     impl Guest for Plugin {
         fn execute(entry: String, params: String) -> Result<String, PluginError> {
-            let params: Value =
-                serde_json::from_str(&params).map_err(|e| invalid("params", e.to_string()))?;
-            common::object(&params).map_err(from_plan)?;
-            let result = match entry.as_str() {
-                "chain-link" => run_link(&params),
-                "chain-end-mount" => run_end(&params),
-                "chain-snap-bar" => run_snap_bar(&params),
-                "cable-comb" => run_comb(&params),
-                "gantry-strain-relief" => run_relief(&params),
-                other => Err(invalid("entry", format!("unknown entry: {other}"))),
-            };
-            if result.is_ok() {
-                let _ = commands::run("view.fit", "{}");
-            }
-            result
+            commands::start();
+            run_entry(&entry, &params).map_err(|e| commands::name_field(&entry, e))
         }
+    }
+
+    fn run_entry(entry: &str, params: &str) -> Result<String, PluginError> {
+        let params: Value =
+            serde_json::from_str(params).map_err(|e| invalid("params", e.to_string()))?;
+        common::object(&params).map_err(from_plan)?;
+        let result = match entry {
+            "chain-link" => run_link(&params),
+            "chain-end-mount" => run_end(&params),
+            "chain-snap-bar" => run_snap_bar(&params),
+            "cable-comb" => run_comb(&params),
+            "gantry-strain-relief" => run_relief(&params),
+            other => Err(invalid("entry", format!("unknown entry: {other}"))),
+        };
+        if result.is_ok() {
+            let _ = commands::run("view.fit", "{}");
+        }
+        result
     }
 
     fn run_steps(steps: &[Step], mut names: Vec<String>) -> Result<Vec<String>, PluginError> {
