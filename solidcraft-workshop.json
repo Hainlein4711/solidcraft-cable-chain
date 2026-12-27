@@ -3,7 +3,7 @@
   "id": "cable-chain",
   "name": "Cable Chain",
   "kind": "plugin",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Drag chains for your 3D printer or CNC, sized to your cables: links, 2020 and 4040 end mounts, snap-in crossbars, cable combs and strain reliefs.",
@@ -23,7 +23,7 @@
   ],
   "permissions": [],
   "files": [
-    { "asset": "cable-chain-0.1.4.zip", "role": "package" },
+    { "asset": "cable-chain-0.1.5.zip", "role": "package" },
     { "path": "images/workshop-card.png", "role": "image" },
     { "path": "images/chain-link-open.png", "role": "image" },
     { "path": "images/chain-link-closed.png", "role": "image" },

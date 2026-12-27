@@ -1,7 +1,7 @@
 {
   "id": "cable-chain",
   "name": "Cable Chain",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "min_host_version": "0.68.0",
   "description": "Printable drag chains and cable routing for 3D printers, CNC routers and laser cutters: articulated chain links, 2020/4040 end mounts, snap-in crossbars, cable combs, and gantry strain reliefs.",
   "capabilities": [
@@ -58,6 +58,7 @@
             "inner_width": {
               "type": "number",
               "title": "Inner channel width",
+              "description": "Free width for the cables inside the chain.",
               "unit": "mm",
               "default": 15.0,
               "minimum": 8.0,
@@ -67,6 +68,7 @@
             "inner_height": {
               "type": "number",
               "title": "Inner channel height",
+              "description": "Free height for the cables inside the chain. Leave some room so that they can move.",
               "unit": "mm",
               "default": 15.0,
               "minimum": 8.0,
@@ -75,6 +77,7 @@
             "pitch": {
               "type": "number",
               "title": "Link pitch (pivot to pivot)",
+              "description": "Length of one link from pivot to pivot. At least 60 % of the inner height. Short links bend more tightly.",
               "unit": "mm",
               "default": 20.0,
               "minimum": 14.0,
@@ -83,6 +86,7 @@
             "wall_thickness": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls and the floor. At most 35 % of the inner width.",
               "unit": "mm",
               "default": 2.0,
               "minimum": 1.6,
@@ -92,6 +96,7 @@
             "clearance": {
               "type": "number",
               "title": "Pivot clearance",
+              "description": "Play between neighbouring links and in the pivots. Raise it if the chain moves stiffly.",
               "unit": "mm",
               "default": 0.25,
               "minimum": 0.15,
@@ -100,6 +105,7 @@
             "style": {
               "type": "string",
               "title": "Link style",
+              "description": "Open links take cables from above and are closed with snap-in crossbars. Closed links need the cables threaded through.",
               "default": "open-top",
               "oneOf": [
                 { "const": "open-top", "title": "Open-top (for snap crossbars)" },
@@ -123,6 +129,7 @@
             "inner_width": {
               "type": "number",
               "title": "Inner channel width",
+              "description": "Free width inside the chain. Use the same value as for the links.",
               "unit": "mm",
               "default": 15.0,
               "minimum": 8.0,
@@ -132,6 +139,7 @@
             "inner_height": {
               "type": "number",
               "title": "Inner channel height",
+              "description": "Free height inside the chain. Use the same value as for the links.",
               "unit": "mm",
               "default": 15.0,
               "minimum": 8.0,
@@ -140,6 +148,7 @@
             "wall_thickness": {
               "type": "number",
               "title": "Wall thickness",
+              "description": "Thickness of the walls. Use the same value as for the links.",
               "unit": "mm",
               "default": 2.0,
               "minimum": 1.6,
@@ -148,6 +157,7 @@
             "mount_type": {
               "type": "string",
               "title": "Mounting flange",
+              "description": "What the end of the chain is screwed to. It sets the size and number of the holes.",
               "default": "2020-flange",
               "oneOf": [
                 { "const": "2020-flange", "title": "2020 extrusion flange (M5)" },
@@ -158,6 +168,7 @@
             "zip_tie_slots": {
               "type": "boolean",
               "title": "Add zip-tie strain-relief slots",
+              "description": "Adds slots for zip ties that hold the cables at the end of the chain.",
               "default": true
             }
           }
@@ -177,6 +188,7 @@
             "inner_width": {
               "type": "number",
               "title": "Inner channel width",
+              "description": "Free width inside the chain. Use the same value as for the links.",
               "unit": "mm",
               "default": 15.0,
               "minimum": 8.0,
@@ -186,6 +198,7 @@
             "wall_thickness": {
               "type": "number",
               "title": "Link wall thickness",
+              "description": "Thickness of the link walls the bar rests on. Use the same value as for the links.",
               "unit": "mm",
               "default": 2.0,
               "minimum": 1.6,
@@ -194,6 +207,7 @@
             "clearance": {
               "type": "number",
               "title": "Snap fit clearance",
+              "description": "Play between the bar and the link walls. Raise it if the bar is too tight, lower it if it falls out.",
               "unit": "mm",
               "default": 0.2,
               "minimum": 0.1,
@@ -202,6 +216,7 @@
             "bar_width": {
               "type": "number",
               "title": "Crossbar width",
+              "description": "Size of the bar along the chain.",
               "unit": "mm",
               "default": 8.0,
               "minimum": 5.0,
@@ -210,6 +225,7 @@
             "count": {
               "type": "integer",
               "title": "Number of bars",
+              "description": "Number of crossbars to create.",
               "default": 4,
               "minimum": 1,
               "maximum": 6
@@ -231,6 +247,7 @@
             "cable_count": {
               "type": "integer",
               "title": "Number of cable slots",
+              "description": "Number of cables the comb holds side by side.",
               "default": 6,
               "minimum": 2,
               "maximum": 10,
@@ -239,6 +256,7 @@
             "cable_diameter": {
               "type": "number",
               "title": "Cable diameter",
+              "description": "Diameter of one cable. Use the thickest one.",
               "unit": "mm",
               "default": 4.5,
               "minimum": 2.5,
@@ -247,6 +265,7 @@
             "mount_type": {
               "type": "string",
               "title": "Mounting base",
+              "description": "Ears for two M4 screws, a tab for a 2020 profile, or a flat underside for tape.",
               "default": "screw-flange",
               "oneOf": [
                 { "const": "screw-flange", "title": "2x M4 screw ears" },
@@ -257,6 +276,7 @@
             "thickness": {
               "type": "number",
               "title": "Comb depth",
+              "description": "Size of the comb along the cables. A deeper comb holds them better.",
               "unit": "mm",
               "default": 10.0,
               "minimum": 6.0,
@@ -279,6 +299,7 @@
             "profile": {
               "type": "string",
               "title": "Mounting base",
+              "description": "What the arm is screwed to. It sets the size and number of the holes.",
               "default": "2020",
               "x-solidcraft-section": "Base & bundle",
               "oneOf": [
@@ -290,6 +311,7 @@
             "bundle_diameter": {
               "type": "number",
               "title": "Cable bundle diameter",
+              "description": "Diameter of all cables together. Measure the bundle.",
               "unit": "mm",
               "default": 14.0,
               "minimum": 6.0,
@@ -298,6 +320,7 @@
             "arm_length": {
               "type": "number",
               "title": "Relief arm length",
+              "description": "How far the arm reaches out from the base.",
               "unit": "mm",
               "default": 35.0,
               "minimum": 20.0,
